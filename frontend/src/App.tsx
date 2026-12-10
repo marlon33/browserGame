@@ -17,7 +17,7 @@ export function App() {
   const [isSwitchingServer, setIsSwitchingServer] = useState(false);
 
   // Busca os personagens da conta assim que estiver autenticado
-  const { characters, isLoadingWorld } = useWorld();
+  const { characters, isLoadingWorld } = useWorld(Boolean(isAuthenticated));
 
   const activeCharQuery = useActiveCharacter(
     isAuthenticated && !isSwitchingServer ? activeCharacterId : null

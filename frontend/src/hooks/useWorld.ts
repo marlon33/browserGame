@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '@/lib/api';
 import type { Character, WorldBootstrapResponse } from '@/types/game';
 
-export function useWorld() {
+export function useWorld(enabled = true) {
   const queryClient = useQueryClient();
 
   const bootstrapQuery = useQuery({
@@ -11,6 +11,7 @@ export function useWorld() {
       const { data } = await api.get<WorldBootstrapResponse>('/world/bootstrap');
       return data;
     },
+    enabled,
     staleTime: 1000 * 30,
   });
 
@@ -43,7 +44,6 @@ export function useWorld() {
     createCharacterMutation,
   };
 }
-
 export function useActiveCharacter(characterId: string | null) {
   return useQuery({
     queryKey: ['character', 'active', characterId],
