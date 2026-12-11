@@ -11,7 +11,7 @@ interface QuestsPanelProps {
   onGoToHuntRegion?: (regionSlug: string) => void;
 }
 
-type QuestFilter = 'all' | 'story' | 'daily';
+type QuestFilter = 'all' | 'story' | 'daily' | 'done';
 
 export function QuestsPanel({
   quests,
@@ -23,8 +23,21 @@ export function QuestsPanel({
   const { t } = useTranslation();
   const [filter, setFilter] = useState<QuestFilter>('all');
 
-  const visibleQuests =
-    filter === 'all' ? quests : quests.filter((q) => q.quest.category === filter);
+  const visibleQuests = quests.filter((q) => {
+    if (filter === 'done') {
+      return q.status === 'claimed';
+    }
+
+    if (q.status === 'claimed') {
+      return false;
+    }
+
+    if (filter === 'all') {
+      return true;
+    }
+
+    return q.quest.category === filter;
+  });
 
   return (
     <div className="form-stack">
@@ -41,6 +54,7 @@ export function QuestsPanel({
             { key: 'all', label: t('quests.filterAll') },
             { key: 'daily', label: t('quests.filterDaily') },
             { key: 'story', label: t('quests.filterStory') },
+            { key: 'done', label: t('quests.filterDone') },
           ] as { key: QuestFilter; label: string }[]
         ).map((tab) => (
           <button
@@ -76,7 +90,7 @@ export function QuestsPanel({
             const isClaimed = entry.status === 'claimed';
             const pct = Math.min(
               100,
-              Math.round((entry.progress / Math.max(1, quest.target_count)) * 100)
+              Math.round((entry.current_count / Math.max(1, quest.target_count)) * 100)
             );
 
             return (
@@ -132,7 +146,7 @@ export function QuestsPanel({
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.74rem', marginBottom: '0.22rem' }}>
                     <span style={{ color: 'var(--text-muted)' }}>{t('quests.progress')}</span>
                     <strong style={{ color: isCompleted || isClaimed ? 'var(--jade-accent)' : '#e5e7eb' }}>
-                      {entry.progress} / {quest.target_count}
+                      {entry.current_count} / {quest.target_count}
                     </strong>
                   </div>
                   <div style={{ height: '7px', background: '#111827', borderRadius: '999px', overflow: 'hidden' }}>

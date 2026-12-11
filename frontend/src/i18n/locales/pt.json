@@ -88,11 +88,11 @@
     }
   },
   "tabs": {
-    "cultivate": "🧘 Cultivo",
-    "hunt": "⚔️ Caça",
-    "quests": "📜 Missões",
-    "bag": "🎒 Mochila",
-    "shop": "🏛️ Mercado"
+    "cultivate": "Cultivo",
+    "hunt": "Caça",
+    "quests": "Missões",
+    "bag": "Mochila",
+    "shop": "Mercado"
   },
   "stats": {
     "title": "Atributos",
@@ -215,6 +215,7 @@
     "filterAll": "Todas",
     "filterDaily": "☀️ Diárias",
     "filterStory": "📜 Principais",
+    "filterDone": "📜 Finalizadas",
     "loading": "Consultando quadro de missões...",
     "empty": "Nenhuma missão disponível nesta categoria.",
     "progress": "Progresso",
@@ -231,9 +232,9 @@
   },
   "bag": {
     "title": "Equipamentos Ativos",
-    "slotWeapon": "⚔️ Arma",
-    "slotArmor": "🛡️ Armadura",
-    "slotAccessory": "📿 Acessório",
+    "slotWeapon": "Arma",
+    "slotArmor": "Armadura",
+    "slotAccessory": "Acessório",
     "emptySlot": "Vazio",
     "remove": "Remover",
     "unequip": "Desequipar",

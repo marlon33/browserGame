@@ -1,14 +1,21 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
+
 :root {
   --bg-void: #090b10;
   --bg-surface: #111520;
   --bg-elevated: #181e2e;
+  --bg-abyss: #06080e;
+  --bg-panel: #0e1320;
+  --bg-slot: #090d16;
   --border-subtle: rgba(212, 175, 55, 0.18);
+  --border-ornate: rgba(212, 175, 55, 0.3);
   --border-focus: #d4af37;
   --gold-primary: #d4af37;
   --gold-hover: #e6c350;
   --gold-glow: rgba(212, 175, 55, 0.22);
   --jade-accent: #10b981;
   --crimson-danger: #ef4444;
+  --qi-violet: #a855f7;
   --text-main: #f3f4f6;
   --text-muted: #9ca3af;
   --radius-md: 10px;
@@ -29,6 +36,15 @@ html, body, #root {
   -webkit-font-smoothing: antialiased;
 }
 
+.rpg-display {
+  font-family: 'Cinzel', Georgia, serif;
+  letter-spacing: 0.04em;
+}
+
+.rpg-nums {
+  font-variant-numeric: tabular-nums;
+}
+
 /* ================= MOBILE-FIRST AUTH LAYOUT ================= */
 .auth-shell {
   min-height: 100dvh;
@@ -39,7 +55,6 @@ html, body, #root {
     var(--bg-void);
 }
 
-/* Banner / Lore Panel (Compacto no Mobile, Coluna Lateral no Desktop) */
 .auth-hero {
   padding: 2rem 1.25rem 1.25rem;
   text-align: center;
@@ -84,7 +99,6 @@ html, body, #root {
   display: none;
 }
 
-/* Form Container (Full-width touch-friendly no Mobile, Card centralizado no Tablet/Desktop) */
 .auth-main {
   flex: 1;
   display: flex;
@@ -103,7 +117,6 @@ html, body, #root {
   box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
 }
 
-/* Tabs (Entrar / Criar Conta) */
 .auth-tabs {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -132,7 +145,6 @@ html, body, #root {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
 }
 
-/* Form Controls (Touch targets >= 48px) */
 .form-stack {
   display: flex;
   flex-direction: column;
@@ -161,7 +173,7 @@ html, body, #root {
   width: 100%;
   min-height: 48px;
   padding: 0 0.9rem;
-  font-size: 16px; /* Evita auto-zoom no iOS Safari */
+  font-size: 16px;
   color: var(--text-main);
   background: var(--bg-void);
   border: 1px solid rgba(255, 255, 255, 0.12);
@@ -179,18 +191,21 @@ html, body, #root {
   width: 100%;
   min-height: 48px;
   margin-top: 0.25rem;
-  border: none;
+  border: 1px solid rgba(255, 236, 179, 0.28);
   border-radius: var(--radius-md);
-  background: linear-gradient(135deg, var(--gold-primary), #b89225);
-  color: #0b0d12;
-  font-weight: 700;
+  background: linear-gradient(135deg, #e5c14a 0%, var(--gold-primary) 52%, #a8821c 100%);
+  color: #090b10;
+  font-weight: 800;
   font-size: 0.96rem;
+  letter-spacing: 0.02em;
   cursor: pointer;
-  transition: transform 0.12s ease, filter 0.2s ease;
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.24);
+  transition: transform 0.12s ease, filter 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btn-primary:hover:not(:disabled) {
   filter: brightness(1.08);
+  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.34);
 }
 
 .btn-primary:active:not(:disabled) {
@@ -198,7 +213,8 @@ html, body, #root {
 }
 
 .btn-primary:disabled {
-  opacity: 0.6;
+  opacity: 0.55;
+  box-shadow: none;
   cursor: not-allowed;
 }
 
@@ -217,7 +233,6 @@ html, body, #root {
   text-decoration: underline;
 }
 
-/* Alerts */
 .alert-box {
   padding: 0.75rem 0.9rem;
   border-radius: var(--radius-md);
@@ -370,6 +385,130 @@ html, body, #root {
   }
 }
 
+/* ================= CULTIVO / RPG HUD ================= */
+.cultivation-shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(ellipse at 50% -8%, rgba(168, 85, 247, 0.14), transparent 55%),
+    radial-gradient(circle at 12% 22%, rgba(212, 175, 55, 0.09), transparent 45%),
+    radial-gradient(circle at 88% 78%, rgba(16, 185, 129, 0.06), transparent 45%),
+    var(--bg-abyss);
+}
+
+.cultivation-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  padding: 0.8rem 1.25rem;
+  background: linear-gradient(180deg, rgba(16, 21, 35, 0.95) 0%, rgba(9, 12, 20, 0.95) 100%);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-ornate);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+}
+
+.cultivation-stage {
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 2.5rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 900px) {
+  .cultivation-stage {
+    grid-template-columns: minmax(340px, 0.92fr) minmax(0, 1.28fr);
+    padding: 1.75rem 1.5rem 3rem;
+    gap: 1.5rem;
+    align-items: start;
+  }
+}
+
+.relic-panel {
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(212, 175, 55, 0.04) 0%, rgba(255, 255, 255, 0) 22%),
+    var(--bg-panel);
+  border: 1px solid var(--border-ornate);
+  border-radius: 14px;
+  padding: 1.35rem;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 246, 214, 0.08),
+    0 20px 44px rgba(0, 0, 0, 0.6);
+}
+
+.relic-slot {
+  background: var(--bg-slot);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 10px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.relic-slot:hover {
+  border-color: rgba(212, 175, 55, 0.26);
+}
+
+.meter-track {
+  height: 10px;
+  background: #05070c;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.75);
+}
+
+.meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cultivation-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.3rem;
+  padding: 0.35rem;
+  background: #05070d;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 12px;
+  margin-bottom: 1.25rem;
+}
+
+.cultivation-tab {
+  min-height: 44px;
+  padding: 0.35rem 0.25rem;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cultivation-tab:hover:not(.active) {
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.cultivation-tab.active {
+  background: linear-gradient(180deg, rgba(212, 175, 55, 0.22), rgba(212, 175, 55, 0.06));
+  border-color: rgba(212, 175, 55, 0.45);
+  color: #fde68a;
+  box-shadow: 0 4px 16px rgba(212, 175, 55, 0.16);
+}
 
 /* ================= TOAST FLUTUANTE RESPONSIVO ================= */
 .toast-viewport {
@@ -446,5 +585,32 @@ html, body, #root {
     transform: translateX(-50%);
     width: calc(100vw - 1.5rem);
     max-width: 420px;
+  }
+}
+
+
+.tab-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.tab-label {
+  margin-left: 0.28rem;
+}
+
+@media (max-width: 640px) {
+  .cultivation-tab {
+    padding: 0.35rem 0.15rem;
+  }
+
+  .tab-icon {
+    font-size: 1.15rem;
+  }
+
+  .tab-label {
+    display: none;
   }
 }

@@ -88,11 +88,11 @@
     }
   },
   "tabs": {
-    "cultivate": "🧘 Cultivate",
-    "hunt": "⚔️ Hunt",
-    "quests": "📜 Quests",
-    "bag": "🎒 Bag",
-    "shop": "🏛️ Market"
+    "cultivate": "Cultivate",
+    "hunt": "Hunt",
+    "quests": "Quests",
+    "bag": "Bag",
+    "shop": "Market"
   },
   "stats": {
     "title": "Attributes",
@@ -215,6 +215,7 @@
     "filterAll": "All",
     "filterDaily": "☀️ Daily",
     "filterStory": "📜 Main Story",
+    "filterDone": "📜 Finished",
     "loading": "Consulting quest board...",
     "empty": "No quests available in this category.",
     "progress": "Progress",
@@ -231,9 +232,9 @@
   },
   "bag": {
     "title": "Equipped Gear",
-    "slotWeapon": "⚔️ Weapon",
-    "slotArmor": "🛡️ Armor",
-    "slotAccessory": "📿 Accessory",
+    "slotWeapon": "Weapon",
+    "slotArmor": "Armor",
+    "slotAccessory": "Accessory",
     "emptySlot": "Empty",
     "remove": "Remove",
     "unequip": "Unequip",
